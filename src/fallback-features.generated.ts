@@ -1985,6 +1985,26 @@ export const fallbackFeatures: Feature[] = [
     priceKey: 'onion-lookup',
   },
   {
+    name: 'radar',
+    category: 'infrastructure',
+    path: '/v1/search/infrastructure/radar',
+    version: 1,
+    streaming: false,
+    description: 'Domain and network intelligence',
+    contentType: 'application/json',
+    bodyFields: ['query'],
+    flags: {
+      query: {
+        name: 'query',
+        optionKey: 'query',
+        description: 'Request body field: query',
+        type: 'string',
+        path: ['query'],
+      },
+    },
+    priceKey: 'radar',
+  },
+  {
     name: 'analytics-ids',
     category: 'infrastructure',
     path: '/v1/search/infrastructure/analytics-ids',
