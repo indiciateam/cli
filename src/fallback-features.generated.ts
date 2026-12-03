@@ -1676,6 +1676,33 @@ export const fallbackFeatures: Feature[] = [
     priceKey: 'tiktok',
   },
   {
+    name: 'vinted',
+    category: 'socials',
+    path: '/v1/search/socials/vinted',
+    version: 1,
+    streaming: false,
+    description: 'Vinted Search',
+    contentType: 'application/json',
+    bodyFields: ['memberId', 'region'],
+    flags: {
+      memberId: {
+        name: 'member-id',
+        optionKey: 'memberId',
+        description: 'Request body field: memberId',
+        type: 'integer',
+        path: ['memberId'],
+      },
+      region: {
+        name: 'region',
+        optionKey: 'region',
+        description: 'Request body field: region',
+        type: 'string',
+        path: ['region'],
+      },
+    },
+    priceKey: 'vinted',
+  },
+  {
     name: 'xbox',
     category: 'socials',
     path: '/v1/search/socials/xbox',
