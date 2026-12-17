@@ -1343,6 +1343,26 @@ export const fallbackFeatures: Feature[] = [
     priceKey: 'epic',
   },
   {
+    name: 'facebook',
+    category: 'socials',
+    path: '/v1/search/socials/facebook',
+    version: 1,
+    streaming: false,
+    description: 'Facebook Search',
+    contentType: 'application/json',
+    bodyFields: ['query'],
+    flags: {
+      query: {
+        name: 'query',
+        optionKey: 'query',
+        description: 'Request body field: query',
+        type: 'string',
+        path: ['query'],
+      },
+    },
+    priceKey: 'facebook',
+  },
+  {
     name: 'github',
     category: 'socials',
     path: '/v1/search/socials/github',
