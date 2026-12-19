@@ -62,7 +62,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          registry-url: https://registry.npmjs.org
 
       - run: pnpm install --frozen-lockfile
 
@@ -75,13 +74,15 @@ jobs:
             npm version "$VERSION" --no-git-tag-version
           fi
 
+      # Trusted publishing (OIDC) requires npm >= 11.5.1; node 22 ships npm 10.
+      - name: Upgrade npm for trusted publishing
+        run: npm install -g npm@latest
+
       - name: Publish to npm
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           CURRENT="$(node -p "require('./package.json').version")"
           if npm view "@indiciaosint/cli@$CURRENT" version >/dev/null 2>&1; then
             echo "already published @indiciaosint/cli@$CURRENT"
           else
-            pnpm publish --provenance --no-git-checks --access public
+            npm publish --access public
           fi
