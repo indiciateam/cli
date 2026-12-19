@@ -46,6 +46,10 @@ jobs:
       - name: Format generated file
         run: pnpm exec biome check --write src/fallback-features.generated.ts
 
+      # Fail before committing/tagging if the regenerated output breaks the build.
+      - name: Verify build
+        run: pnpm check-types
+
       - name: Commit fallback
         id: fallback
         run: |
