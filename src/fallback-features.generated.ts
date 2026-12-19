@@ -1737,7 +1737,7 @@ export const fallbackFeatures: Feature[] = [
         name: 'member-id',
         optionKey: 'memberId',
         description: 'Request body field: memberId',
-        type: 'integer',
+        type: 'number',
         path: ['memberId'],
       },
       region: {

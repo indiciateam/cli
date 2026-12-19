@@ -179,7 +179,8 @@ function collectFlags(
       optionKey: camelCase(flagName),
       description: schemaDescription(flagKey, value),
       format: value.format,
-      type,
+      // OpenAPI 'integer' is not a FeatureFlag type; both coerce as numbers.
+      type: value.type === 'integer' ? 'number' : type,
       path: currentPath,
       choices: value.enum,
     };
