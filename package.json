@@ -1,6 +1,6 @@
 {
   "name": "@indiciaosint/cli",
-  "version": "0.11.24",
+  "version": "0.11.25",
   "description": "Indicia CLI",
   "type": "module",
   "main": "./dist/index.js",
