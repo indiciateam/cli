@@ -231,13 +231,7 @@ export const fallbackFeatures: Feature[] = [
     streaming: false,
     description: 'Web Databases',
     contentType: 'application/json',
-    bodyFields: [
-      'query',
-      'services',
-      'horusType',
-      'leakCheckType',
-      'snusbaseType',
-    ],
+    bodyFields: ['query', 'services', 'horusType', 'leakCheckType'],
     flags: {
       query: {
         name: 'query',
@@ -279,24 +273,6 @@ export const fallbackFeatures: Feature[] = [
           'phash',
           'phone',
           'username',
-        ],
-      },
-      snusbaseType: {
-        name: 'snusbase-type',
-        optionKey: 'snusbaseType',
-        description:
-          'Allowed: _domain, email, hash, lastip, name, password, phone, username, wildcard',
-        type: 'string',
-        path: ['snusbaseType'],
-        choices: [
-          '_domain',
-          'email',
-          'hash',
-          'lastip',
-          'name',
-          'password',
-          'username',
-          'wildcard',
         ],
       },
     },
