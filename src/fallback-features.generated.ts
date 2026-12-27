@@ -712,6 +712,28 @@ export const fallbackFeatures: Feature[] = [
     priceKey: 'horus-forums',
   },
   {
+    name: 'image-details',
+    category: 'intelligence',
+    path: '/v1/search/intelligence/image-details',
+    version: 1,
+    streaming: false,
+    description: 'Image File Details',
+    contentType: 'multipart/form-data',
+    bodyFields: ['media'],
+    flags: {
+      media: {
+        name: 'media',
+        optionKey: 'media',
+        description:
+          'The original image file: JPEG, PNG, WebP, GIF, HEIC, AVIF or TIFF. Max size 10MB. Format: binary',
+        format: 'binary',
+        type: 'string',
+        path: ['media'],
+      },
+    },
+    priceKey: 'image-details',
+  },
+  {
     name: 'location-to-bssid',
     category: 'intelligence',
     path: '/v1/search/intelligence/location-to-bssid',
